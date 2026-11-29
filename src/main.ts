@@ -2,8 +2,8 @@ interface WeddingConfig { bride: string; groom: string; date: string | null; }
 const cfg: WeddingConfig = { bride: "प्रकृति", groom: "बिशाल", date: null };
 interface Day { date: string; items: string[]; }
 const days: Day[] = [
-  { date: "२८ जनवरी", items: ["कसार वाटने", "हल्दी (Haldi)", "मेहेन्दी (Mehendi)"] },
-  { date: "२९ जनवरी", items: ["शुभ विवाह (Marriage)", "प्रीतिभोज (Reception)"] }
+  { date: "28 जनवरी", items: ["कसार वाटने", "हल्दी (Haldi)", "मेहेन्दी (Mehendi)"] },
+  { date: "29 जनवरी", items: ["शुभ विवाह (Marriage)", "प्रीतिभोज"] }
 ];
 const mantra: string[] = ["मङ्गलं भगवान् विष्णुः", "मङ्गलं गरुडध्वजः ।", "मङ्गलं पुण्डरीकाक्षः", "मङ्गलायतनो हरिः ॥"];
 type Kind = "petal" | "marigold" | "spark";
@@ -80,28 +80,6 @@ class Gate {
   }
 }
 
-function countdown(target: string | null): void {
-  const box = byId<HTMLElement>("count");
-  if (!target) { box.textContent = "शुभ मिति चाँडै घोषणा हुनेछ"; return; }
-  const end = new Date(target).getTime();
-  const render = (): void => {
-    const d = Math.max(0, end - Date.now());
-    const u: [number, string][] = [[d / 864e5, "days"], [d / 36e5 % 24, "hrs"], [d / 6e4 % 60, "min"], [d / 1e3 % 60, "sec"]];
-    box.innerHTML = u.map(([v, l]) => `<span><b>${Math.floor(v)}</b>${l}</span>`).join("");
-  };
-  render(); setInterval(render, 1000);
-}
-
-function rsvp(): void {
-  const f = byId<HTMLFormElement>("f"), ty = byId<HTMLElement>("ty");
-  f.addEventListener("submit", (e: Event) => {
-    e.preventDefault();
-    const name = (f.elements.namedItem("name") as HTMLInputElement).value.trim();
-    f.style.display = "none"; ty.style.display = "block";
-    ty.textContent = `धन्यवाद ${name}! We can’t wait to celebrate with you.`;
-  });
-}
-
 document.querySelectorAll<HTMLElement>("[data-groom]").forEach(e => e.textContent = cfg.groom);
 document.querySelectorAll<HTMLElement>("[data-bride]").forEach(e => e.textContent = cfg.bride);
 byId<HTMLElement>("sched").innerHTML = days.map((d: Day) =>
@@ -109,6 +87,4 @@ byId<HTMLElement>("sched").innerHTML = days.map((d: Day) =>
 byId<HTMLElement>("mantra").innerHTML = mantra.map((l: string, i: number) => `<span style="--d:${(i * 0.9).toFixed(1)}s">${l}</span>`).join("");
 new Sparkles(byId<HTMLCanvasElement>("fx"));
 new Gate();
-countdown(cfg.date);
-rsvp();
 new Reveal(".rv");
